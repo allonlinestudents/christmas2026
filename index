@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallace & Gromit 2026 — Idioms & British Phrases Quiz</title>
+  <style>
+    :root {
+      --bg: #0b1914;
+      --surface: #132820;
+      --surface-alt: #1b382d;
+      --border: #2c5445;
+      --text: #f8fafc;
+      --muted: #b7cfc4;
+      --gold: #f59e0b;
+      --gold-hover: #d97706;
+      --red: #dc2626;
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.22);
+      --red-bg: rgba(220, 38, 38, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #17362b 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .banner-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 400px;
+      background: linear-gradient(135deg, #1b382d 0%, #0b1914 100%);
+      overflow: hidden;
+    }
+
+    .banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .banner-caption {
+      padding: 20px 24px 22px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-section {
+      margin: 0 auto 18px;
+      text-align: left;
+    }
+
+    .video-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #fde68a;
+      font-weight: 600;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-frame-wrapper video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .video-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .video-actions-left {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-video-action {
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-video-action:hover {
+      background: var(--gold-hover);
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-tool:hover,
+    .btn-tool.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+
+    .drawer-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .drawer-panel.open {
+      display: block;
+    }
+
+    .vocab-list {
+      display: grid;
+      gap: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .vocab-item {
+      background: rgba(11, 25, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .vocab-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-phrase-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vocab-phrase {
+      font-weight: 700;
+      color: #fde68a;
+      font-size: 0.98rem;
+    }
+
+    .btn-speak {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1.5px solid var(--gold);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-speak:hover {
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .btn-speak.speaking {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .vocab-ru {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-top: 5px;
+    }
+
+    .vocab-quote {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .quiz-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pantry-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(11, 25, 20, 0.82);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      color: #fde68a;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .pantry-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38) rotate(-6deg); }
+      70% { transform: scale(0.92) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .pantry-bump {
+      animation: popBounce 0.55s ease;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .quote-box {
+      background: rgba(11, 25, 20, 0.75);
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: #fde68a;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .question-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .marker {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .marker {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .option-btn.correct .marker {
+      border-color: var(--green);
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .marker {
+      border-color: var(--red);
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 25, 20, 0.7);
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gromit-reaction {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      background: rgba(27, 56, 45, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .gromit-reaction.visible {
+      display: flex;
+    }
+
+    .gromit-reaction.happy {
+      border-color: var(--green);
+      animation: gromitJump 0.55s ease;
+    }
+
+    .gromit-reaction.sad {
+      border-color: var(--red);
+      animation: gromitShake 0.5s ease;
+    }
+
+    .gromit-avatar {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 7px 13px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 8px 7px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    .gromit-reaction.happy .speech-bubble {
+      color: #15803d;
+    }
+
+    .gromit-reaction.sad .speech-bubble {
+      color: #b91c1c;
+    }
+
+    @keyframes gromitJump {
+      0% { transform: translateY(0) scale(0.95); }
+      40% { transform: translateY(-7px) scale(1.04); }
+      75% { transform: translateY(2px) scale(0.99); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gromitShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-2deg); }
+      50% { transform: translateX(5px) rotate(2deg); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .feedback-copy {
+      flex: 1;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback-title.ok {
+      color: #4ade80;
+    }
+
+    .feedback-title.bad {
+      color: #f87171;
+    }
+
+    .reward-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.16) 100%);
+      border: 1.5px solid var(--gold);
+      align-items: center;
+      gap: 12px;
+      animation: rewardSlideIn 0.35s ease;
+    }
+
+    .reward-banner.visible {
+      display: flex;
+    }
+
+    @keyframes rewardSlideIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reward-icons {
+      font-size: 1.85rem;
+      line-height: 1;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+    }
+
+    .reward-info {
+      flex: 1;
+    }
+
+    .reward-headline {
+      font-weight: 800;
+      color: #fde68a;
+      font-size: 0.96rem;
+    }
+
+    .reward-sub {
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    .floating-treat {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+      z-index: 9999;
+      animation: floatUpTreat 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    }
+
+    @keyframes floatUpTreat {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.5) rotate(-15deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.2) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(0.95) rotate(22deg);
+      }
+    }
+
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--gold-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 16px 8px;
+      display: none;
+    }
+
+    .result-screen.visible {
+      display: block;
+    }
+
+    .score-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .final-treats-box {
+      background: rgba(11, 25, 20, 0.82);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 18px;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .final-treats-counts {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .final-treats-tray {
+      font-size: 1.45rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .rank-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .rank-desc {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 540px) {
+      .quiz-card {
+        padding: 18px;
+      }
+      .banner-caption {
+        padding: 16px;
+      }
+      .banner-media {
+        aspect-ratio: 16 / 10;
+        max-height: 250px;
+      }
+      .feedback-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-card">
+      <div class="banner-media">
+        <img
+          src="cover.jpg"
+          onerror="if (!this.dataset.step) { this.dataset.step = '1'; this.src = 'cover.png'; } else if (this.dataset.step === '1') { this.dataset.step = '2'; this.src = 'https://ytimg.com'; } else { this.onerror = null; this.src = 'https://ytimg.com'; }"
+          alt="Wallace and Gromit Christmas Advert 2026 Cover"
+        />
+      </div>
+
+      <div class="banner-caption">
+        <div class="video-section">
+          <div class="video-label">
+            <span>&#127916; Barbour &times; Wallace &amp; Gromit — Christmas Film 2026</span>
+          </div>
+          <div class="video-frame-wrapper">
+            <video
+              id="advert-video"
+              src="video.mp4"
+              controls
+              preload="auto"
+              playsinline
+              poster="cover.jpg"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="video-controls-bar">
+            <div class="video-actions-left">
+              <button type="button" class="btn-video-action" id="btn-play-pause" onclick="togglePlayVideo()">&#9654; Play / Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-buttons">
+          <button class="btn-tool" id="btn-vocab" onclick="toggleVocab()">&#128214; Learn before the quiz</button>
+        </div>
+
+        <div class="drawer-panel" id="drawer-vocab">
+          <div class="vocab-list" id="vocab-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div id="quiz-body">
+        <div class="stats-bar">
+          <span id="question-counter">Question 1 of 20</span>
+          <div class="pantry-hud" id="pantry-hud" title="Collect crackers for Gromit with every right answer!">
+            <span class="pantry-item">&#129747; Gromit's Crackers: <span id="cracker-count">0</span></span>
+          </div>
+          <span id="score-counter">Score: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="quote-box" class="quote-box"></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-grid" class="options-grid"></div>
+
+        <div id="feedback-box" class="feedback-box">
+          <div class="feedback-top-row">
+            <!-- Happy Gromit ("Hooray!") -->
+            <div id="gromit-happy" class="gromit-reaction happy" aria-label="Happy Gromit saying Hooray!">
+              <svg class="gromit-avatar" viewBox="0 0 100 100" xmlns="http://w3.org">
+                <!-- Perked-up ears -->
+                <path d="M27 36 Q12 10 22 46 Q25 56 32 50 Z" fill="#6b3e26" stroke="#3e2214" stroke-width="2.5"/>
+                <path d="M73 36 Q88 10 78 46 Q75 56 68 50 Z" fill="#6b3e26" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Head -->
+                <ellipse cx="50" cy="48" rx="23" ry="27" fill="#e6cfa8" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Muzzle -->
+                <ellipse cx="50" cy="66" rx="25" ry="18" fill="#ebd6b3" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Happy eyes -->
+                <circle cx="42" cy="40" r="7" fill="#ffffff" stroke="#3e2214" stroke-width="2"/>
+                <circle cx="58" cy="40" r="7" fill="#ffffff" stroke="#3e2214" stroke-width="2"/>
+                <circle cx="43" cy="39" r="3.2" fill="#111827"/>
+                <circle cx="57" cy="39" r="3.2" fill="#111827"/>
+                <circle cx="44" cy="38" r="1.1" fill="#ffffff"/>
+                <circle cx="58" cy="38" r="1.1" fill="#ffffff"/>
+                <!-- Raised happy brows -->
+                <path d="M35 30 Q42 25 48 30" fill="none" stroke="#3e2214" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M52 30 Q58 25 65 30" fill="none" stroke="#3e2214" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Nose -->
+                <ellipse cx="50" cy="54" rx="9" ry="6.5" fill="#2b1810"/>
+                <ellipse cx="47" cy="52" rx="3" ry="1.8" fill="#7c5c4c"/>
+                <!-- Big cheerful smile -->
+                <path d="M36 67 Q50 81 64 67" fill="none" stroke="#3e2214" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M35 65 Q37 68 34 70" fill="none" stroke="#3e2214" stroke-width="2" stroke-linecap="round"/>
+                <path d="M65 65 Q63 68 66 70" fill="none" stroke="#3e2214" stroke-width="2" stroke-linecap="round"/>
+                <!-- Red collar -->
+                <path d="M33 82 Q50 88 67 82" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+              <div class="speech-bubble">Hooray!</div>
+            </div>
+
+            <!-- Unhappy Gromit ("Oh no!") -->
+            <div id="gromit-sad" class="gromit-reaction sad" aria-label="Unhappy Gromit saying Oh no!">
+              <svg class="gromit-avatar" viewBox="0 0 100 100" xmlns="http://w3.org">
+                <!-- Drooping ears -->
+                <path d="M28 42 Q12 58 18 78 Q24 82 29 66 Z" fill="#6b3e26" stroke="#3e2214" stroke-width="2.5"/>
+                <path d="M72 42 Q88 58 82 78 Q76 82 71 66 Z" fill="#6b3e26" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Head -->
+                <ellipse cx="50" cy="48" rx="23" ry="27" fill="#e6cfa8" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Muzzle -->
+                <ellipse cx="50" cy="66" rx="25" ry="18" fill="#ebd6b3" stroke="#3e2214" stroke-width="2.5"/>
+                <!-- Closed sad eyes -->
+                <circle cx="42" cy="41" r="7" fill="#ebd6b3" stroke="#3e2214" stroke-width="2"/>
+                <circle cx="58" cy="41" r="7" fill="#ebd6b3" stroke="#3e2214" stroke-width="2"/>
+                <path d="M36 42 Q42 46 48 42" fill="none" stroke="#3e2214" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M52 42 Q58 46 64 42" fill="none" stroke="#3e2214" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Worried furrowed brows -->
+                <path d="M35 33 Q42 29 48 33" fill="none" stroke="#3e2214" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M52 33 Q58 29 65 33" fill="none" stroke="#3e2214" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Nose -->
+                <ellipse cx="50" cy="55" rx="9" ry="6.5" fill="#2b1810"/>
+                <ellipse cx="47" cy="53" rx="3" ry="1.8" fill="#7c5c4c"/>
+                <!-- Frown -->
+                <path d="M38 74 Q50 64 62 74" fill="none" stroke="#3e2214" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- Red collar -->
+                <path d="M33 83 Q50 89 67 83" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+              <div class="speech-bubble">Oh no!</div>
+            </div>
+
+            <div class="feedback-copy">
+              <div id="feedback-title" class="feedback-title"></div>
+              <div id="feedback-text" style="font-size: 0.92rem; color: var(--muted);"></div>
+            </div>
+          </div>
+
+          <div id="reward-banner" class="reward-banner">
+            <div class="reward-icons">&#129747;</div>
+            <div class="reward-info">
+              <div class="reward-headline" id="reward-headline">+1 Crunchy Cracker for Gromit!</div>
+              <div class="reward-sub" id="reward-sub">Gromit loves crackers! His tin now has 1 cracker.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="check-btn" class="btn-primary" onclick="checkAnswer()" disabled>Check Answer</button>
+          <button id="next-btn" class="btn-primary" onclick="nextQuestion()" style="display: none;">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div id="result-screen" class="result-screen">
+        <div class="score-circle">
+          <span class="score-num" id="final-score">0/20</span>
+          <span class="score-label">Score</span>
+        </div>
+
+        <div class="final-treats-box">
+          <div class="final-treats-counts" id="final-treats-counts">&#129747; 0 Crackers Collected for Gromit!</div>
+          <div class="final-treats-tray" id="final-treats-tray"></div>
+        </div>
+
+        <div class="rank-title" id="rank-title">Cracking Job, Lad!</div>
+        <p class="rank-desc" id="rank-desc"></p>
+        <button class="btn-primary" onclick="restartQuiz()">Play Again</button>
+      </div>
+    </div>
+
+    <footer>
+      Wallace &amp; Gromit Christmas Advert 2026 &bull; Idioms &amp; Phrases Edition
+    </footer>
+  </div>
+
+  <script>
+    const videoEl = document.getElementById("advert-video");
+    const playPauseBtn = document.getElementById("btn-play-pause");
+
+    (function initVideoPlayer() {
+      videoEl.addEventListener("click", () => {
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+        }
+      });
+
+      videoEl.addEventListener("play", () => {
+        playPauseBtn.innerHTML = "&#10074;&#10074; Pause";
+      });
+
+      videoEl.addEventListener("pause", () => {
+        playPauseBtn.innerHTML = "&#9654; Play";
+      });
+    })();
+
+    function togglePlayVideo() {
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.pause();
+      }
+    }
+
+    let preferredBritishVoice = null;
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      preferredBritishVoice =
+        voices.find(v => v.lang === "en-GB" && v.name.includes("Google")) ||
+        voices.find(v => v.lang === "en-GB") ||
+        voices.find(v => v.lang && v.lang.startsWith("en")) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support audio playback.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll(".btn-speak.speaking").forEach(b => b.classList.remove("speaking"));
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.92;
+      if (preferredBritishVoice) {
+        utter.voice = preferredBritishVoice;
+      }
+      if (btnEl) {
+        btnEl.classList.add("speaking");
+        utter.onend = () => btnEl.classList.remove("speaking");
+        utter.onerror = () => btnEl.classList.remove("speaking");
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function spawnFloatingCrackers() {
+      const checkBtn = document.getElementById("check-btn");
+      const rect = checkBtn.getBoundingClientRect();
+      const baseX = rect.left + rect.width / 2;
+      const baseY = rect.top;
+
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-treat";
+        el.textContent = "🍘";
+        const offsetX = (i - 1.5) * 42 + (Math.random() * 16 - 8);
+        el.style.left = `${Math.max(16, Math.min(window.innerWidth - 48, baseX + offsetX))}px`;
+        el.style.top = `${Math.max(40, baseY - 10)}px`;
+        el.style.animationDelay = `${i * 0.08}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    function playCrunchChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function playSadChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [392.00, 329.63];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.16);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    const crackerTypes = [
+      "Cream Cracker",
+      "Water Biscuit",
+      "Oatcake",
+      "Digestive Biscuit",
+      "Bath Oliver Cracker",
+      "Cornish Wafer",
+      "Multigrain Cracker"
+    ];
+
+    const rawQuestions = [
+      {
+        phrase: "Barbour (brand origin)",
+        speakText: "Barbour",
+        ru: "Британский бренд одежды (основан в 1894 году в Саут-Шилдсе, Англия; знаменит вощёными куртками)",
+        quote: "«Barbour × Aardman — Christmas Film 2026»",
+        question: "What kind of brand is Barbour?",
+        options: [
+          "A British heritage clothing brand",
+          "A French luxury perfume house",
+          "An Italian sports car manufacturer",
+          "A Swiss watchmaking company"
+        ],
+        correct: 0,
+        explanation: "Barbour is a classic British heritage lifestyle and outerwear brand, founded in 1894 in South Shields, England, famous for its waxed cotton jackets."
+      },
+      {
+        phrase: "can't help getting...",
+        speakText: "we can't help getting excited",
+        ru: "не мочь удержаться от того, чтобы... (не в силах сдержать себя или свои чувства)",
+        quote: "«Whenever Wallace turns on a new invention, we can't help getting excited about what might go wrong!»",
+        question: "What does the phrase 'we can't help getting...' mean in this sentence?",
+        options: [
+          "We cannot stop ourselves from becoming so excited",
+          "We never receive any assistance when building machines",
+          "We dislike watching Wallace test his inventions",
+          "We are unable to turn the remote control off"
+        ],
+        correct: 0,
+        explanation: "'Can't help doing something' means you are unable to stop yourself from doing or feeling something."
+      },
+      {
+        phrase: "be totally wrapped up in Christmas / wrapped up in Barbour",
+        speakText: "totally wrapped up in Christmas",
+        ru: "быть полностью поглощённым Рождеством / тепло укутанным в одежду Barbour (двойная игра слов)",
+        quote: "«...we can't help getting totally wrapped up in Christmas, and we're so excited to present the duo again, this time wrapped up in Barbour for their winter walkies.» — Nick Park, Creator of Wallace & Gromit",
+        question: "How does Nick Park play on the two meanings of 'wrapped up' in this quote?",
+        options: [
+          "Being completely absorbed in Christmas spirit AND warmly dressed in Barbour winter coats",
+          "Being tied up with gift ribbons AND lost in a snowstorm",
+          "Working overtime in a factory AND packing parcels",
+          "Forgetting to buy gifts AND staying indoors all day"
+        ],
+        correct: 0,
+        explanation: "'Wrapped up in something' means completely absorbed in it, while 'wrapped up in Barbour' means dressed warmly against the cold winter weather."
+      },
+      {
+        phrase: "warm the cockles",
+        speakText: "We hope it warms the cockles and brings a giant Wallace smile",
+        ru: "согреть душу / порадовать сердце (вызывать тёплое, приятное чувство радости и уюта)",
+        quote: "«We hope it warms the cockles and brings a giant Wallace smile.» — Nick Park, Creator of Wallace & Gromit",
+        question: "What does the idiom 'warm the cockles' mean in Nick Park's quote?",
+        options: [
+          "To make you feel deeply happy, cosy, and emotionally touched",
+          "To cook seafood soup for Christmas dinner",
+          "To turn up the central heating in the living room",
+          "To dry wet winter socks on a radiator"
+        ],
+        correct: 0,
+        explanation: "'To warm the cockles (of one’s heart)' means to give someone a warm, cosy feeling of happiness and affection."
+      },
+      {
+        phrase: "walkies",
+        speakText: "walkies",
+        ru: "прогулка с собакой (разг. брит.: слово, которым хозяин зовёт собаку гулять)",
+        quote: "«Your very own dog jacket! For walkies!» / «...wrapped up in Barbour for their winter walkies.»",
+        question: "What does the playful British word 'walkies' mean?",
+        options: [
+          "A dog's daily walk (spoken playfully to a dog)",
+          "Warm waterproof winter boots",
+          "Walkie-talkie two-way radios",
+          "Running shoes for jogging"
+        ],
+        correct: 0,
+        explanation: "'Walkies' is an affectionate, playful British word used when taking a dog out for a walk."
+      },
+      {
+        phrase: "give it a whirl",
+        speakText: "give it a whirl",
+        ru: "попробовать сделать что-либо (испытать что-то новое в деле)",
+        quote: "«Come on, lad. Let’s give it a whirl!»",
+        question: "What does the idiom 'give it a whirl' mean?",
+        options: [
+          "Try something new or test how it works",
+          "Spin around quickly in the snow",
+          "Turn off a noisy machine",
+          "Wrap a Christmas present"
+        ],
+        correct: 0,
+        explanation: "'To give something a whirl' means to test or try something new, often a bit adventurous or uncertain."
+      },
+      {
+        phrase: "spuds",
+        speakText: "spuds",
+        ru: "картофелина, картошка (разг.)",
+        quote: "«...while the spuds are on.»",
+        question: "What are 'spuds' in informal British English?",
+        options: [
+          "Potatoes",
+          "Sausages",
+          "Christmas puddings",
+          "Woollen slippers"
+        ],
+        correct: 0,
+        explanation: "'Spud' is everyday British slang for a potato ('while the spuds are on' = while the potatoes are cooking)."
+      },
+      {
+        phrase: "a sofa spud",
+        speakText: "a sofa spud",
+        ru: "домосед / лежебока (аналог couch potato — человек, который проводит всё время на диване перед телевизором)",
+        quote: "Bonus idiom: «Don't be a sofa spud all holiday!»",
+        question: "What is 'a sofa spud' (British variant of 'couch potato')?",
+        options: [
+          "Someone who spends too much time sitting lazily and watching TV",
+          "A soft cushion shaped like a potato",
+          "A baked potato eaten for Christmas dinner",
+          "A dog that sleeps under the sofa"
+        ],
+        correct: 0,
+        explanation: "'A sofa spud' describes someone who sits lazily on the sofa watching TV."
+      },
+      {
+        phrase: "well-heeled",
+        speakText: "well-heeled",
+        ru: "состоятельный, богатый (имеющий много денег и дорогую одежду; в фильме каламбур про 10 сапог на каблуках)",
+        quote: "«Meet my well-heeled invention... the Walk-o-Matic!»",
+        question: "What is the usual meaning of 'well-heeled' (besides Wallace's pun on 10 boots)?",
+        options: [
+          "Wealthy, rich, or wearing expensive clothes",
+          "Walking very fast uphill",
+          "Having ten mechanical legs",
+          "Well-rested after a long sleep"
+        ],
+        correct: 0,
+        explanation: "Normally, 'well-heeled' means wealthy or affluent. Wallace uses it as a pun because the Walk-o-Matic has 10 boots with heels!"
+      },
+      {
+        phrase: "a walk in the park",
+        speakText: "a walk in the park",
+        ru: "пустяковое дело, проще простого (что-то очень лёгкое и обычно приятное)",
+        quote: "«This is a walk in the park!»",
+        question: "What does the idiom 'a walk in the park' mean?",
+        options: [
+          "Something very easy and effortless to do",
+          "A long hike in the mountains",
+          "Getting lost in the countryside",
+          "A walk only allowed in city parks"
+        ],
+        correct: 0,
+        explanation: "If something is 'a walk in the park', it is very easy and requires little effort."
+      },
+      {
+        phrase: "cattle grid",
+        speakText: "cattle grid",
+        ru: "решётка для скота (металлические прутья над углублением в дороге, через которые проезжает транспорт, но не проходит скот)",
+        quote: "«Oh, a cattle grid. Clever, eh?»",
+        question: "What is a 'cattle grid'?",
+        options: [
+          "Metal bars over a ditch in a road that stop farm animals from crossing",
+          "A wooden fence around a house",
+          "A map of hiking trails",
+          "A large grill for cooking meat"
+        ],
+        correct: 0,
+        explanation: "A cattle grid is a set of metal bars across a road that cars can drive over, while sheep and cows cannot cross."
+      },
+      {
+        phrase: "Steady Walk",
+        speakText: "Steady Walk",
+        ru: "ровная, спокойная, размеренная ходьба (steady — ровный, спокойный, уравновешенный)",
+        quote: "Remote control setting #1: «Steady Walk»",
+        question: "What kind of pace does 'Steady Walk' describe?",
+        options: [
+          "A calm, regular, controlled pace",
+          "A wild, bumpy run downhill",
+          "Walking backwards in the snow",
+          "Jumping over wooden fences"
+        ],
+        correct: 0,
+        explanation: "'Steady' means regular, balanced, and controlled."
+      },
+      {
+        phrase: "Jolly Jaunt",
+        speakText: "Jolly Jaunt",
+        ru: "весёлая небольшая прогулка / вылазка (jolly — весёлый, приятный; jaunt — короткая поездка или прогулка ради удовольствия)",
+        quote: "Remote control setting #2: «Jolly Jaunt»",
+        question: "What is a 'jaunt'?",
+        options: [
+          "A short, cheerful trip or outing for pleasure",
+          "A dangerous mountain climb",
+          "A heavy winter coat",
+          "A sudden mechanical breakdown"
+        ],
+        correct: 0,
+        explanation: "A 'jaunt' is a short, lively excursion or pleasant stroll."
+      },
+      {
+        phrase: "Rollicking Ramble",
+        speakText: "Rollicking Ramble",
+        ru: "резвая, шумная прогулка за городом (rollicking — весёлый, шумный, живой; ramble — долгая пешая прогулка на природе)",
+        quote: "Remote control setting #3: «Rollicking Ramble»",
+        question: "What does 'rollicking ramble' suggest?",
+        options: [
+          "An energetic, lively, slightly wild countryside walk",
+          "A quiet nap by the fireplace",
+          "A slow walk in the rain",
+          "A strict military march"
+        ],
+        correct: 0,
+        explanation: "'Rollicking' means lively and boisterous, and a 'ramble' is a long walk in the countryside for pleasure."
+      },
+      {
+        phrase: "Thanks, chuck!",
+        speakText: "Thanks, chuck!",
+        ru: "Спасибо, дружище / милок! (chuck — ласковое обращение на севере Англии)",
+        quote: "«Thanks, chuck!»",
+        question: "What does 'Thanks, chuck!' mean in Northern English?",
+        options: [
+          "Thanks, friend / mate / dear!",
+          "Throw it over here!",
+          "Watch out!",
+          "No thank you!"
+        ],
+        correct: 0,
+        explanation: "'Chuck' is a warm, friendly Northern English term of endearment similar to 'mate', 'pal', or 'love'."
+      },
+      {
+        phrase: "That’s just the job!",
+        speakText: "That's just the job!",
+        ru: "То, что нужно! / В самый раз! (just the job — именно то, что требуется)",
+        quote: "«Ooh, that’s just the job!»",
+        question: "When a British person says 'That’s just the job!', what do they mean?",
+        options: [
+          "That is exactly what is needed / perfect!",
+          "I have to go to work right now",
+          "That looks too difficult",
+          "Someone else should do it"
+        ],
+        correct: 0,
+        explanation: "'Just the job' is a classic British idiom meaning 'exactly right' or 'the perfect solution'."
+      },
+      {
+        phrase: "be headed back",
+        speakText: "be headed back",
+        ru: "направляться обратно (head — двигаться в определённом направлении; head back — возвращаться)",
+        quote: "«We best be headed back.»",
+        question: "What does 'be headed back' mean?",
+        options: [
+          "To start returning / going back home",
+          "To look over your shoulder",
+          "To put a warm hat on your head",
+          "To turn the machine upside down"
+        ],
+        correct: 0,
+        explanation: "'To be headed back' means to set off on the return journey."
+      },
+      {
+        phrase: "stretch your legs",
+        speakText: "stretch your legs",
+        ru: "прогуляться / размять ноги (пойти пройтись, особенно после долгого сидения)",
+        quote: "«Nice to stretch your legs, eh?»",
+        question: "What does the idiom 'to stretch your legs' mean?",
+        options: [
+          "To go for a short walk, especially after sitting for a while",
+          "To buy longer trousers",
+          "To do advanced gymnastics",
+          "To trip over a fence"
+        ],
+        correct: 0,
+        explanation: "'To stretch your legs' means to take a short walk to get some exercise and fresh air."
+      },
+      {
+        phrase: "once in a while",
+        speakText: "once in a while",
+        ru: "время от времени, изредка (иногда, нечасто)",
+        quote: "«Though it is nice to let someone else do the walking once in a while.»",
+        question: "What does 'once in a while' mean?",
+        options: [
+          "Occasionally / from time to time, not very often",
+          "Every single minute",
+          "Never again",
+          "At the exact same time"
+        ],
+        correct: 0,
+        explanation: "'Once in a while' means occasionally or every now and then."
+      },
+      {
+        phrase: "I am warmed right through",
+        speakText: "I am warmed right through",
+        ru: "я полностью согрелся / продрог, но теперь согрелся насквозь (right through — полностью, до конца, насквозь)",
+        quote: "«Ooh, I am warmed right through!»",
+        question: "What does 'I am warmed right through' mean after coming in from the cold?",
+        options: [
+          "The warmth has reached all the way inside me so I no longer feel cold at all",
+          "Only my hands and ears are slightly warm",
+          "I feel way too hot and need to open a window",
+          "I just finished cooking dinner in the oven"
+        ],
+        correct: 0,
+        explanation: "'Warmed right through' means thoroughly warmed all the way through your body after being cold outside."
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let crackerCount = 0;
+    let selectedIndex = null;
+    let answered = false;
+
+    function shuffleOptions(q) {
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correct
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+      return {
+        ...q,
+        shuffledOptions: indexed.map(item => item.text),
+        shuffledCorrect: indexed.findIndex(item => item.isCorrect)
+      };
+    }
+
+    function buildVocabList() {
+      const list = document.getElementById("vocab-list");
+      list.innerHTML = rawQuestions.map((item, i) => `
+        <div class="vocab-item">
+          <div class="vocab-header-row">
+            <div class="vocab-phrase-group">
+              <span class="vocab-phrase">${i + 1}. ${item.phrase}</span>
+            </div>
+            <button type="button" class="btn-speak" onclick="speakText(${JSON.stringify(item.speakText).replace(/"/g, '&quot;')}, this)" title="Listen">&#128266; Listen</button>
+          </div>
+          <div class="vocab-ru">${item.ru}</div>
+          <div class="vocab-quote">${item.quote}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleVocab() {
+      const vocabPanel = document.getElementById("drawer-vocab");
+      const btnVocab = document.getElementById("btn-vocab");
+      const willOpen = !vocabPanel.classList.contains("open");
+      vocabPanel.classList.toggle("open", willOpen);
+      btnVocab.classList.toggle("active", willOpen);
+    }
+
+    function updatePantryHUD(animate) {
+      document.getElementById("cracker-count").textContent = crackerCount;
+      if (animate) {
+        const hud = document.getElementById("pantry-hud");
+        hud.classList.remove("pantry-bump");
+        void hud.offsetWidth;
+        hud.classList.add("pantry-bump");
+      }
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      selectedIndex = null;
+      answered = false;
+
+      document.getElementById("question-counter").textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      document.getElementById("score-counter").textContent = `Score: ${score}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / activeQuestions.length) * 100}%`;
+
+      document.getElementById("quote-box").textContent = q.quote;
+      document.getElementById("question-text").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="marker">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+        btn.onclick = () => selectOption(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("feedback-box").classList.remove("visible");
+      document.getElementById("reward-banner").classList.remove("visible");
+      document.getElementById("gromit-happy").classList.remove("visible");
+      document.getElementById("gromit-sad").classList.remove("visible");
+
+      const checkBtn = document.getElementById("check-btn");
+      checkBtn.style.display = "inline-block";
+      checkBtn.disabled = true;
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "See Results" : "Next Question →";
+    }
+
+    function selectOption(idx) {
+      if (answered) return;
+      selectedIndex = idx;
+
+      document.querySelectorAll(".option-btn").forEach((btn, i) => {
+        btn.classList.toggle("selected", i === idx);
+      });
+
+      document.getElementById("check-btn").disabled = false;
+    }
+
+    function checkAnswer() {
+      if (answered || selectedIndex === null) return;
+      answered = true;
+
+      const q = activeQuestions[currentIndex];
+      const isCorrect = selectedIndex === q.shuffledCorrect;
+
+      const rewardBanner = document.getElementById("reward-banner");
+      const gromitHappy = document.getElementById("gromit-happy");
+      const gromitSad = document.getElementById("gromit-sad");
+
+      if (isCorrect) {
+        score++;
+        crackerCount++;
+        document.getElementById("score-counter").textContent = `Score: ${score}`;
+        updatePantryHUD(true);
+        spawnFloatingCrackers();
+        playCrunchChime();
+
+        gromitSad.classList.remove("visible");
+        gromitHappy.classList.remove("visible");
+        void gromitHappy.offsetWidth;
+        gromitHappy.classList.add("visible");
+
+        const crackerName = crackerTypes[score % crackerTypes.length];
+        document.getElementById("reward-headline").textContent = `+1 Crunchy ${crackerName} for Gromit!`;
+        document.getElementById("reward-sub").textContent = `Gromit loves crackers! His tin now has ${crackerCount} cracker${crackerCount === 1 ? "" : "s"}.`;
+        rewardBanner.classList.add("visible");
+      } else {
+        rewardBanner.classList.remove("visible");
+        gromitHappy.classList.remove("visible");
+        gromitSad.classList.remove("visible");
+        void gromitSad.offsetWidth;
+        gromitSad.classList.add("visible");
+        playSadChime();
+      }
+
+      document.querySelectorAll(".option-btn").forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+        if (i === q.shuffledCorrect) {
+          btn.classList.add("correct");
+        } else if (i === selectedIndex) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackText = document.getElementById("feedback-text");
+
+      feedbackTitle.textContent = isCorrect ? "Cracking job! Gromit gets a cracker." : "Oh, Gromit! No cracker for that one.";
+      feedbackTitle.className = "feedback-title " + (isCorrect ? "ok" : "bad");
+      feedbackText.textContent = q.explanation;
+      feedbackBox.classList.add("visible");
+
+      document.getElementById("check-btn").style.display = "none";
+      document.getElementById("next-btn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = activeQuestions.length;
+      document.getElementById("progress-fill").style.width = "100%";
+      document.getElementById("quiz-body").style.display = "none";
+      const resultScreen = document.getElementById("result-screen");
+      resultScreen.classList.add("visible");
+
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-treats-counts").textContent =
+        `🍘 ${crackerCount} Cracker${crackerCount === 1 ? "" : "s"} Collected for Gromit!`;
+
+      const tray = document.getElementById("final-treats-tray");
+      if (crackerCount === 0) {
+        tray.textContent = "🐶 Empty biscuit tin! Try again to win some crackers for Gromit!";
+      } else {
+        tray.textContent = Array.from({ length: crackerCount }, () => "🍘").join(" ");
+      }
+
+      const ratio = score / total;
+      let title = "";
+      let desc = "";
+
+      if (ratio === 1) {
+        title = "Gromit's Ultimate Cracker Feast!";
+        desc = "Cracking job, chuck! Gromit's biscuit tin is overflowing with crackers—every phrase was a walk in the park.";
+      } else if (ratio >= 0.7) {
+        title = "Just the Job!";
+        desc = "Gromit is wagging his tail—plenty of crunchy crackers for a proper Christmas tea!";
+      } else {
+        title = "
